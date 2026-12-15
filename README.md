@@ -43,7 +43,7 @@ La arquitectura sigue el patrón de diseño **Page Object Model (POM)** integrad
 ## CI/CD & Evidencia
 
 > [!IMPORTANT]
-> **Pipeline de GitHub Actions:** Las pruebas se ejecutan automáticamente en cada `push`, garantizando que el código siempre sea estable.
+> **Pipeline de GitHub Actions:** Las pruebas se ejecutan automáticamente en cada `push` y `pull request` hacia `main`, tanto con Maven como dentro de Docker, garantizando que el código siempre sea estable.
 
 * **Reportes:** El framework genera dashboards detallados mediante **Extent Reports**.
 * **Capturas de pantalla:** Se adjuntan automáticamente al reporte tanto en resultados exitosos como fallidos para auditoría visual.
@@ -51,19 +51,35 @@ La arquitectura sigue el patrón de diseño **Page Object Model (POM)** integrad
 * **Ubicación local:** Los resultados se encuentran en la carpeta `reports/` tras la ejecución.
 
 
+## Ejecución con Docker
+
+Funciona igual en Windows, Linux y macOS. Solo requiere Docker (en Windows y macOS, Docker Desktop ya incluye Docker Compose). No es necesario instalar Java, Maven ni Chrome.
+
+Desde la raíz del repositorio:
+
+```bash
+docker compose run --rm pruebas
+```
+
+La primera vez construye la imagen automáticamente. Al terminar, los reportes quedan en `seleniumJava/reports/`.
+
+Si se modifica `pom.xml`, reconstruir la imagen con:
+
+```bash
+docker compose build
+```
+
 ## Ejecución Local
 
-1. **Clona el repositorio:**
-   ```bash
-   git clone https://github.com/Jhonnatan738/Selenium-Java.git
+Requiere Java 21, Maven y Google Chrome.
 
-Ejecuta las pruebas desde la terminal:
-    Bash
+```bash
+git clone https://github.com/Jhonnatan738/Selenium-Java.git
+cd Selenium-Java/seleniumJava
+mvn test
+```
 
-    mvn clean install
-    mvn test
-
-    Resultados: Revisa la carpeta reports/ 
+Los resultados quedan en la carpeta `reports/`.
 
 <p align="center">
 Desarrollado por <a href="https://jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>

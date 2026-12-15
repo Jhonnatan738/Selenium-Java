@@ -12,8 +12,15 @@ public class DriverFactory {
 	private static String AccessUrl = "https://demoqa.com";
 
 	public static void initDriver() {
-		WebDriverManager.chromedriver().setup();
 		ChromeOptions options = new ChromeOptions();
+		String chromeBin = System.getenv("CHROME_BIN");
+		String chromeDriver = System.getenv("CHROMEDRIVER_PATH");
+		if (chromeBin != null && chromeDriver != null) {
+			options.setBinary(chromeBin);
+			System.setProperty("webdriver.chrome.driver", chromeDriver);
+		} else {
+			WebDriverManager.chromedriver().setup();
+		}
 		options.addArguments("--headless=new");
 		options.addArguments("--window-size=1920,1080");
 		options.addArguments("--start-maximized");

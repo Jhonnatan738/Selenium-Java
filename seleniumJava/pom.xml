@@ -6,6 +6,11 @@
 	<artifactId>seleniumJava</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+	</properties>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
@@ -39,12 +44,6 @@
 			<version>7.11.2</version>
 		</dependency>
 
-
-		<dependency>
-			<groupId>io.cucumber</groupId>
-			<artifactId>cucumber-testng</artifactId>
-			<version>7.11.2</version>
-		</dependency>
 
 		<dependency>
 			<groupId>tech.grasshopper</groupId>

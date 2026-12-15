@@ -1,0 +1,13 @@
+services:
+  pruebas:
+    build: ./seleniumJava
+    image: selenium-java-suite
+    volumes:
+      - ./seleniumJava:/app
+    networks:
+      - red
+
+networks:
+  red:
+    driver_opts:
+      com.docker.network.driver.mtu: 1280
