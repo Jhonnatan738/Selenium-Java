@@ -82,5 +82,5 @@ mvn test
 Los resultados quedan en la carpeta `reports/`.
 
 <p align="center">
-Desarrollado por <a href="https://jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>
+Desarrollado por <a href="https://www.jhonnatanposada.dev/" target="_blank">Jhonnatan Posada</a>
 </p>
