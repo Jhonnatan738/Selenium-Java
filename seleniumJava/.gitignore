@@ -1,3 +1,6 @@
 /target/
 reports/
+
+# cache local de reparaciones (las huellas de .self-healing/huellas.json si se versionan)
+.self-healing/reparaciones.json
 *.html

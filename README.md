@@ -9,7 +9,7 @@
 
 ## Sobre el Proyecto
 
-Este repositorio alberga un **framework de automatización robusto diseñado y construido desde cero**. A diferencia de usar soluciones pre-configuradas, este proyecto ha sido estructurado pieza a pieza, seleccionando y conectando librerías específicas para crear un ecosistema de pruebas escalable, profesional y orientado a resultados visuales.
+Este repositorio alberga un **framework de automatización robusto diseñado y construido desde cero**. A diferencia de usar soluciones pre-configuradas, este proyecto ha sido estructurado pieza a pieza, seleccionando y conectando librerías específicas para crear un ecosistema de pruebas escalable, profesional y orientado a resultados visuales, implementado con un conjunto de reglas que permiten el selfHealing de la prueba, ahorrando tiempos de mantenimiento e incrementando la confiabilidad de las pruebas.
 
 ## Tech Stack
 
@@ -42,9 +42,6 @@ La arquitectura sigue el patrón de diseño **Page Object Model (POM)** integrad
 
 ## CI/CD & Evidencia
 
-> [!IMPORTANT]
-> **Pipeline de GitHub Actions:** Las pruebas se ejecutan automáticamente en cada `push` y `pull request` hacia `main`, tanto con Maven como dentro de Docker, garantizando que el código siempre sea estable.
-
 * **Reportes:** El framework genera dashboards detallados mediante **Extent Reports**.
 * **Capturas de pantalla:** Se adjuntan automáticamente al reporte tanto en resultados exitosos como fallidos para auditoría visual.
 * **Reportes Pipelines:** Los resultados se encuentran en el pipeline listos para descargar y revisar, se cargan como artefactos
@@ -68,6 +65,37 @@ Si se modifica `pom.xml`, reconstruir la imagen con:
 ```bash
 docker compose build
 ```
+
+##  Self-Healing de Localizadores (basado en reglas)
+
+Cuando un cambio en la UI rompe un `By`, el framework intenta **repararlo en tiempo de ejecución** en lugar de fallar, lo registra en el reporte y sugiere el localizador nuevo para actualizar. Está integrado en `Waits`, así que todas las búsquedas lo usan sin cambiar las páginas ni los steps.
+
+### Cómo funciona
+
+1. `SelfHealingEngine.resolve()` espera el localizador original durante `primaryTimeoutSeconds`. Si existe, guarda su **huella** (tag, id, name, data-test, clases, texto, placeholder…) en `.self-healing/huellas.json` como línea base.
+2. Si no hay coincidencias, aplica las reglas en orden de prioridad. Cada candidato se **valida** en la página (único, o ≥1 para listas), se **puntúa** contra la huella y se acepta el mejor si supera `minConfidence`.
+3. Si ninguna regla es confiable, se devuelve el `By` original: la espera normal de `Waits` continúa y la prueba falla igual que sin self-healing. **Nunca se empeora una prueba.**
+
+**Salvaguardas:** se rechazan candidatos ambiguos (varios elementos o dos casi igual de parecidos), los textos con números se consideran dinámicos y pesan menos, y en un empate gana el elemento más específico.
+
+### Evidencia
+
+* **Extent / Cucumber Reports:** cada reparación se registra como log (⚕) en el paso donde ocurrió.
+* **Consola:** bloque `self-healing` al final con las sugerencias `Actualizar 'X' por 'Y'`.
+* **`reports/self-healing.json`:** detalle de reparaciones, no reparados y sugerencias (incluido en los artefactos de CI).
+
+### Configuración
+
+`src/test/resources/selfhealing.properties` permite ajustar umbrales y habilitar/deshabilitar cada regla (`selfhealing.rule.<nombre>=false`). Cualquier clave se puede sobrescribir con `-D`:
+
+```bash
+mvn test -Dselfhealing.enabled=false            # ejecutar sin self-healing
+SELF_HEALING_TIMEOUT_SECONDS=5 mvn test         # espera del localizador original antes de reparar
+```
+
+Las huellas (`.self-healing/huellas.json`) son la línea base y conviene versionarlas; `reparaciones.json` es una caché local (ignorada por git).
+Para agregar una regla: implementar `HealingRule` y registrarla en `HealingRules.defaults()`.
+Las pruebas del motor (`SelfHealingEngineTest`, TestNG) usan DOMs controlados y no requieren red.
 
 ## Ejecución Local
 

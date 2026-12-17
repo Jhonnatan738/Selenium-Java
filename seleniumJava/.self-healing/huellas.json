@@ -1,0 +1,117 @@
+{
+  "By.className: card-body": {
+    "class": "card-body",
+    "tag": "div",
+    "text": "Elements"
+  },
+  "By.className: header-text": {
+    "class": "header-text",
+    "tag": "div",
+    "text": "Elements"
+  },
+  "By.className: react-datepicker__month-select": {
+    "class": "react-datepicker__month-select",
+    "tag": "select"
+  },
+  "By.className: react-datepicker__year-select": {
+    "class": "react-datepicker__year-select",
+    "tag": "select"
+  },
+  "By.id: closeLargeModal": {
+    "class": "btn btn-primary",
+    "id": "closeLargeModal",
+    "tag": "button",
+    "text": "Close",
+    "type": "button"
+  },
+  "By.id: dateOfBirthInput": {
+    "class": "form-control",
+    "id": "dateOfBirthInput",
+    "tag": "input",
+    "type": "text"
+  },
+  "By.id: example-modal-sizes-title-lg": {
+    "class": "modal-title h4",
+    "id": "example-modal-sizes-title-lg",
+    "tag": "div",
+    "text": "Thanks for submitting the form"
+  },
+  "By.id: firstName": {
+    "class": "mr-sm-2 form-control",
+    "id": "firstName",
+    "placeholder": "First Name",
+    "tag": "input",
+    "type": "text"
+  },
+  "By.id: gender-radio-1": {
+    "class": "form-check-input",
+    "id": "gender-radio-1",
+    "name": "gender",
+    "tag": "input",
+    "type": "radio"
+  },
+  "By.id: gender-radio-2": {
+    "class": "form-check-input",
+    "id": "gender-radio-2",
+    "name": "gender",
+    "tag": "input",
+    "type": "radio"
+  },
+  "By.id: gender-radio-3": {
+    "class": "form-check-input",
+    "id": "gender-radio-3",
+    "name": "gender",
+    "tag": "input",
+    "type": "radio"
+  },
+  "By.id: lastName": {
+    "class": "mr-sm-2 form-control",
+    "id": "lastName",
+    "placeholder": "Last Name",
+    "tag": "input",
+    "type": "text"
+  },
+  "By.id: submit": {
+    "class": "btn btn-primary",
+    "id": "submit",
+    "tag": "button",
+    "text": "Submit",
+    "type": "submit"
+  },
+  "By.id: userEmail": {
+    "class": "mr-sm-2 form-control",
+    "id": "userEmail",
+    "placeholder": "name@example.com",
+    "tag": "input",
+    "type": "text"
+  },
+  "By.id: userNumber": {
+    "class": "mr-sm-2 form-control",
+    "id": "userNumber",
+    "placeholder": "Mobile Number",
+    "tag": "input",
+    "type": "text"
+  },
+  "By.tagName: table": {
+    "class": "table table-dark table-striped table-bordered table-hover",
+    "tag": "table",
+    "text": "Label Values Student Name Juan Gomez Student Email 722e6@gmail.com Gender Female Mobile 3210297539 Date of Birth 18 Dece"
+  },
+  "By.xpath: \u002f\u002f*[@class='col-12 mt-4 col-md-6 col-xl-7']": {
+    "class": "col-12 mt-4 col-md-6 col-xl-7",
+    "tag": "div",
+    "text": "Please select an item from left to start practice."
+  },
+  "By.xpath: \u002f\u002f*[@class='element-list accordion-collapse collapse show']": {
+    "class": "element-list accordion-collapse collapse show",
+    "tag": "div",
+    "text": "Practice Form"
+  },
+  "By.xpath: \u002f\u002fdiv[contains(@class,'react-datepicker__day') and text()='18']": {
+    "aria-label": "Choose Thursday, December 18th, 2025",
+    "class": "react-datepicker__day react-datepicker__day--018",
+    "role": "gridcell",
+    "tag": "div",
+    "text": "18"
+  }
+}
