@@ -13,11 +13,14 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
+import com.portfolio.utils.selfhealing.SelfHealingEngine;
+
 public class Waits {
 	
 	private static int timeOutSeconds = 60;
 	
 	public static WebElement waitAndGetElement(By locator) {
+        By healedLocator = SelfHealingEngine.getInstance().resolve(DriverFactory.getDriver(), locator, false);
         WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), Duration.ofSeconds(timeOutSeconds));
         return wait
             .pollingEvery(Duration.ofMillis(500)) 
@@ -27,10 +30,11 @@ public class Waits {
                 ElementClickInterceptedException.class,
                 ElementNotInteractableException.class
             ))
-            .until(ExpectedConditions.elementToBeClickable(locator));
+            .until(ExpectedConditions.elementToBeClickable(healedLocator));
     }
 	
 	public static List<WebElement> waitAndGetListOfElement(By locator) {
+        By healedLocator = SelfHealingEngine.getInstance().resolve(DriverFactory.getDriver(), locator, true);
         WebDriverWait wait = new WebDriverWait(DriverFactory.getDriver(), Duration.ofSeconds(timeOutSeconds));
         return wait
             .pollingEvery(Duration.ofMillis(500)) 
@@ -40,7 +44,7 @@ public class Waits {
                 ElementClickInterceptedException.class,
                 ElementNotInteractableException.class
             ))
-            .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator));
+            .until(ExpectedConditions.visibilityOfAllElementsLocatedBy(healedLocator));
     }
 	
 }

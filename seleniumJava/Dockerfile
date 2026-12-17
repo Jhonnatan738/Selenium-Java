@@ -15,4 +15,4 @@ RUN mvn -B -q dependency:go-offline
 COPY src ./src
 RUN mvn -B -q test -Dcucumber.filter.tags=@preparar-imagen && rm -rf reports target
 
-CMD ["sh", "-c", "mvn -B test; estado=$?; chown -R $(stat -c '%u:%g' /app) /app/reports /app/target 2>/dev/null; exit $estado"]
+CMD ["sh", "-c", "mvn -B test; estado=$?; chown -R $(stat -c '%u:%g' /app) /app/reports /app/target /app/.self-healing 2>/dev/null; exit $estado"]
